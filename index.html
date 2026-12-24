@@ -65,9 +65,12 @@ button:disabled{opacity:.7;cursor:default}
 .about p+p{margin-top:1.1em}
 .about .key{font-weight:700;color:var(--title)}
 
-.voices{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,6vw,80px);align-items:center}
+.art{display:block;width:100%;height:auto}
+.compass{max-width:270px;margin-top:44px;color:var(--title)}
+.board{max-width:330px;justify-self:center;color:var(--pale)}
+.voices{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,6vw,80px);align-items:center}
 .voices h2{color:#fff}
-.voices .with{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.4;text-wrap:pretty}
+.voices .with{margin-top:18px;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.4;text-wrap:pretty}
 
 .photo{overflow:hidden;margin:32px 0 40px}
 .authors img{width:100%;height:clamp(260px,42vw,500px);object-fit:cover;object-position:50% 0;display:block;filter:grayscale(1)}
@@ -76,7 +79,7 @@ h3{margin:0 0 10px;font:700 1.55rem/1.1 var(--sans);text-transform:uppercase;let
 .bios p{font-size:1.0625rem}
 footer{text-align:center;padding:34px 20px;display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:center}
 footer a{color:inherit;text-underline-offset:4px}
-@media(max-width:820px){.about,.voices,.bios{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.about,.voices,.bios{grid-template-columns:minmax(0,1fr)}.compass{max-width:200px;margin:28px auto 0}.board{max-width:240px}}
 @media(max-width:520px){form{flex-direction:column}}
 @media(prefers-reduced-motion:no-preference){
  h1 span{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
@@ -88,12 +91,16 @@ footer a{color:inherit;text-underline-offset:4px}
  .js .show.in{opacity:1;transform:none;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
  .js .about h2::after{transform:scaleX(0);transform-origin:left;transition:transform .9s .4s}
  .js .about h2.in::after{transform:none}
+ .needle{transform-origin:1050px 630px}
+ .compass.in .needle{animation:seek 3.4s .3s cubic-bezier(.3,.1,.3,1) backwards}
+ .board.in g circle+circle{animation:fade .6s calc(.4s + var(--i)*.16s) backwards}
  .photo.in img{animation:settle 7s ease-out backwards}
 }
 @keyframes rise{from{opacity:0;transform:translateY(.45em)}}
 @keyframes fade{from{opacity:0}}
 @keyframes link{from{stroke-dashoffset:1}}
 @keyframes signal{0%,16%,100%{transform:none}7%{transform:scale(1.4)}}
+@keyframes seek{0%{transform:rotate(-110deg)}35%{transform:rotate(24deg)}58%{transform:rotate(-13deg)}78%{transform:rotate(6deg)}100%{transform:none}}
 @keyframes settle{from{transform:scale(1.09)}}
 </style>
 <script>document.documentElement.className='js'</script>
@@ -128,7 +135,13 @@ footer a{color:inherit;text-underline-offset:4px}
 </section>
 
 <section class="wrap about">
-  <h2>Compliance is not governance.</h2>
+  <div>
+    <h2>Compliance is not governance.</h2>
+    <svg class="art compass" viewBox="500 80 1100 1100" role="img" aria-label="Line drawing of a compass">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><circle cx="1050" cy="630" r="470"/><circle cx="1050" cy="630" r="387" stroke-width="4.5"/><path d="M1050 160L1050 87"/><path d="M1520 630L1593 630"/><path d="M1050 1100L1050 1173"/><path d="M580 630L507 630"/><g stroke-width="4.5"><path d="M717 297L692 272"/><path d="M717 963L692 988"/><path d="M1383 297L1408 272"/><path d="M1383 963L1408 988"/></g></g>
+      <g class="needle"><path d="M1230 373L983 583L873 890L1120 673Z" fill="none" stroke="#2e8b57" stroke-width="9" stroke-linejoin="round"/><circle cx="1050" cy="630" r="17" fill="#2e8b57"/></g>
+    </svg>
+  </div>
   <div>
     <p><em>Boards That Transform</em> is a comprehensive, well-researched examination of corporate governance, grounded in practical experience. A company can meet every regulation and every target and still compromise its future. Governance, the authors argue, is about how effectively boards create enduring value, not compliance alone.</p>
     <p>Drawing on 13 in-depth interviews with distinguished board Chairs and Independent Directors, the book examines the roles of Promoters, Chairs, CEOs and Independent Directors, and the strategic work of board committees.</p>
@@ -138,8 +151,13 @@ footer a{color:inherit;text-underline-offset:4px}
 </section>
 
 <section class="band"><div class="wrap voices">
-  <h2>13 boardroom voices</h2>
-  <p class="with">Interviews with leading chairs and board members to share their practical experience and insights.</p>
+  <div>
+    <h2>13 boardroom voices</h2>
+    <p class="with">Interviews with leading chairs and board members to share their practical experience and insights.</p>
+  </div>
+  <svg class="art board" viewBox="450 30 1200 1200" role="img" aria-label="Line drawing of a round boardroom table with ten seats, two of them filled in">
+    <g fill="none" stroke="currentColor" stroke-width="7"><circle cx="1050" cy="630" r="393"/><circle style="--i:0" cx="1050.0" cy="97.0" r="57" fill="currentColor"/><circle style="--i:1" cx="1363.3" cy="198.8" r="57" fill="currentColor"/><circle style="--i:2" cx="1556.9" cy="465.3" r="57"/><circle style="--i:3" cx="1556.9" cy="794.7" r="57"/><circle style="--i:4" cx="1363.3" cy="1061.2" r="57"/><circle style="--i:5" cx="1050.0" cy="1163.0" r="57"/><circle style="--i:6" cx="736.7" cy="1061.2" r="57"/><circle style="--i:7" cx="543.1" cy="794.7" r="57"/><circle style="--i:8" cx="543.1" cy="465.3" r="57"/><circle style="--i:9" cx="736.7" cy="198.8" r="57"/></g>
+  </svg>
 </div></section>
 
 <section class="authors"><div class="wrap">
@@ -171,7 +189,7 @@ footer a{color:inherit;text-underline-offset:4px}
 document.querySelectorAll('.dots circle').forEach(function(d,i){d.style.animationDelay=2.4+i*.22+'s'});
 // Sections ease in as they are reached
 (function(){
-  var all=document.querySelectorAll('.about h2,.about p,.voices h2,.voices .with,.authors h2,.photo,.bios>div');
+  var all=document.querySelectorAll('.art,.about h2,.about p,.voices h2,.voices .with,.authors h2,.photo,.bios>div');
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
   all.forEach(function(e){e.classList.add('show');
